@@ -39,6 +39,7 @@ function ODFilter() {
             }}
             error={errors.origin}
             multiple
+            clearable
           />
           <AutoComplete
             label="Destination"
@@ -50,6 +51,7 @@ function ODFilter() {
             }}
             error={errors.destination}
             multiple
+            clearable
           />
           <Button
             variant="contained"
