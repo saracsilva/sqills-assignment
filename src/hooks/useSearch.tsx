@@ -9,14 +9,18 @@ function useSearch<T>(
   const [results, setResults] = useState<T[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isTyping, setIsTyping] = useState(false);
 
   const search = (query: string) => {
+    setIsTyping(true);
+
     if (!query) {
       setResults([]);
       return;
     }
 
     debounce(async () => {
+      setIsTyping(false);
       setIsLoading(true);
       try {
         const data = await fetchFn(query);
@@ -29,7 +33,7 @@ function useSearch<T>(
     });
   };
 
-  return { results, isLoading, error, search };
+  return { results, isLoading, error, search, isTyping };
 }
 
 export default useSearch;

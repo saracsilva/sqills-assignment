@@ -1,6 +1,5 @@
 import TextField from "./TextField";
 import useAutocomplete from "./autocomplete/useAutocomplete";
-import HighlightMatch from "./autocomplete/AutocompleteHighlightMatch";
 import AutocompleteDropdown from "./autocomplete/AutocompleteDropdown";
 import AutocompleteChips from "./autocomplete/AutocompleteChips";
 import Box from "@mui/material/Box";
@@ -61,6 +60,12 @@ function Autocomplete<T extends { id: string; label: string }>({
             htmlInput: {
               role: "combobox",
               "aria-autocomplete": "list",
+              "aria-expanded": isOpen,
+              "aria-controls": id ? `${id}-listbox` : "autocomplete-listbox",
+              "aria-activedescendant":
+                highlightedIndex >= 0
+                  ? `${id}-option-${highlightedIndex}`
+                  : undefined,
             },
           }}
         />

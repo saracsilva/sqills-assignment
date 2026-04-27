@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import useSearch from "../../hooks/useSearch";
 
 interface UseAutocompleteProps<T extends { id: string; label: string }> {
@@ -19,7 +19,16 @@ function useAutocomplete<T extends { id: string; label: string }>({
   const [selectedOptions, setSelectedOptions] = useState<T[]>([]);
   const [highlightedIndex, setHighlightedIndex] = useState(-1);
 
-  const { results, isLoading, error, search } = useSearch(fetchFn, debounceMs);
+  const { results, isLoading, error, search, isTyping } = useSearch(
+    fetchFn,
+    debounceMs,
+  );
+
+  useEffect(() => {
+    if (!isTyping && query.length >= 3) {
+      setIsOpen(true);
+    }
+  }, [isTyping]);
 
   const filteredResults = multiple
     ? results.filter((r) => !selectedOptions.some((s) => s.id === r.id))
@@ -34,7 +43,7 @@ function useAutocomplete<T extends { id: string; label: string }>({
       return;
     }
 
-    setIsOpen(true);
+    setIsOpen(false);
     search(value);
     setHighlightedIndex(-1);
   };
