@@ -4,6 +4,10 @@ export const theme = createTheme({
   cssVariables: {
     colorSchemeSelector: "data",
   },
+  typography: {
+    h1: { fontSize: "3rem" },
+    h2: { fontSize: "2rem" },
+  },
   colorSchemes: {
     light: {
       palette: {
@@ -29,6 +33,20 @@ export const theme = createTheme({
         root: {
           "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
             borderWidth: 3,
+          },
+        },
+      },
+    },
+    MuiButtonBase: {
+      defaultProps: {
+        disableRipple: true,
+      },
+      styleOverrides: {
+        root: {
+          "&:focus-visible": {
+            outline: "3px solid var(--mui-palette-text-primary)",
+            outlineOffset: 3,
+            boxShadow: "none",
           },
         },
       },
