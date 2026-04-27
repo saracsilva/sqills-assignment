@@ -23,4 +23,15 @@ export const theme = createTheme({
     },
   },
   spacing: 4,
+  components: {
+    MuiOutlinedInput: {
+      styleOverrides: {
+        root: {
+          "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+            borderWidth: 3,
+          },
+        },
+      },
+    },
+  },
 });
