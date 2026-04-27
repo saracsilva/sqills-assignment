@@ -9,6 +9,7 @@ interface AutocompleteDropdownProps<T extends AutocompleteOption> {
   id: string;
   label: string;
   handleSelect: (option: T) => void;
+  highlightedIndex: number;
 }
 
 function AutocompleteDropdown<T extends AutocompleteOption>({
@@ -18,6 +19,7 @@ function AutocompleteDropdown<T extends AutocompleteOption>({
   id,
   label,
   handleSelect,
+  highlightedIndex,
 }: AutocompleteDropdownProps<T>) {
   return (
     <Box
@@ -85,6 +87,8 @@ function AutocompleteDropdown<T extends AutocompleteOption>({
         filteredResults.map((option, index) => (
           <li role="none" key={option.id}>
             <Box
+              id={`${id}-option-${index}`}
+              aria-selected={highlightedIndex === index}
               component="button"
               role="option"
               tabIndex={-1}
@@ -100,7 +104,12 @@ function AutocompleteDropdown<T extends AutocompleteOption>({
                 textAlign: "left",
                 p: "0.75rem",
                 color: "text.primary",
-                backgroundColor: "background.paper",
+                background:
+                  highlightedIndex === index ? "action.hover" : "transparent",
+                outline:
+                  highlightedIndex === index
+                    ? "2px solid var(--mui-palette-primary-main)"
+                    : "none",
                 "&:hover": {
                   backgroundColor: "action.hover",
                 },

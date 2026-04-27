@@ -32,6 +32,10 @@ function Autocomplete<T extends { id: string; label: string }>({
     isLoading,
     handleInputChange,
     handleSelect,
+    handleRemove,
+    handleBlur,
+    handleKeyDown,
+    highlightedIndex,
   } = useAutocomplete({
     fetchFn,
     onChange,
@@ -51,6 +55,8 @@ function Autocomplete<T extends { id: string; label: string }>({
           onChange={(e) => {
             handleInputChange(e.target.value);
           }}
+          onBlur={handleBlur}
+          onKeyDown={handleKeyDown}
           slotProps={{
             htmlInput: {
               role: "combobox",
@@ -67,11 +73,15 @@ function Autocomplete<T extends { id: string; label: string }>({
             id={id}
             label={label}
             handleSelect={handleSelect}
+            highlightedIndex={highlightedIndex}
           />
         )}
       </Box>
       {multiple && selectedOptions.length > 0 && (
-        <AutocompleteChips selectedOptions={selectedOptions} />
+        <AutocompleteChips
+          selectedOptions={selectedOptions}
+          handleRemove={handleRemove}
+        />
       )}
     </Box>
   );

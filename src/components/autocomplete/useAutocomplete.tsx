@@ -17,6 +17,7 @@ function useAutocomplete<T extends { id: string; label: string }>({
   const [query, setQuery] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOptions, setSelectedOptions] = useState<T[]>([]);
+  const [highlightedIndex, setHighlightedIndex] = useState(-1);
 
   const { results, isLoading, error, search } = useSearch(fetchFn, debounceMs);
 
@@ -35,6 +36,51 @@ function useAutocomplete<T extends { id: string; label: string }>({
 
     setIsOpen(true);
     search(value);
+    setHighlightedIndex(-1);
+  };
+
+  const handleBlur = () => {
+    setIsOpen(false);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      setIsOpen(false);
+      setHighlightedIndex(-1);
+      return;
+    }
+
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (!isOpen || !filteredResults.length) return;
+      setHighlightedIndex((prev) =>
+        prev < filteredResults.length - 1 ? prev + 1 : 0,
+      );
+      return;
+    }
+
+    if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!isOpen || !filteredResults.length) return;
+      setHighlightedIndex((prev) =>
+        prev > 0 ? prev - 1 : filteredResults.length - 1,
+      );
+      return;
+    }
+
+    if (e.key === "Enter") {
+      if (
+        isOpen &&
+        highlightedIndex >= 0 &&
+        filteredResults[highlightedIndex]
+      ) {
+        e.preventDefault();
+        handleSelect(filteredResults[highlightedIndex]);
+        setHighlightedIndex(-1);
+      }
+      return;
+    }
   };
 
   const handleSelect = (option: T) => {
@@ -50,6 +96,12 @@ function useAutocomplete<T extends { id: string; label: string }>({
     setIsOpen(false);
   };
 
+  const handleRemove = (option: T) => {
+    const newSelected = selectedOptions.filter((s) => s.id !== option.id);
+    setSelectedOptions(newSelected);
+    onChange?.(newSelected);
+  };
+
   return {
     isOpen,
     query,
@@ -59,6 +111,10 @@ function useAutocomplete<T extends { id: string; label: string }>({
     error,
     handleInputChange,
     handleSelect,
+    handleBlur,
+    handleKeyDown,
+    highlightedIndex,
+    handleRemove,
   };
 }
 export default useAutocomplete;
