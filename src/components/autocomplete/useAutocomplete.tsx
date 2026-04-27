@@ -78,6 +78,17 @@ function useAutocomplete<T extends { id: string; label: string }>({
       return;
     }
 
+    if (
+      e.key === "Backspace" &&
+      multiple &&
+      query === "" &&
+      selectedOptions.length > 0
+    ) {
+      const lastOption = selectedOptions[selectedOptions.length - 1];
+      handleRemove(lastOption);
+      return;
+    }
+
     if (e.key === "Enter") {
       if (
         isOpen &&
