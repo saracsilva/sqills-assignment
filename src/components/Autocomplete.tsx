@@ -1,6 +1,8 @@
 import TextField from "./TextField";
 import useAutocomplete from "./autocomplete/useAutocomplete";
 import HighlightMatch from "./autocomplete/AutocompleteHighlightMatch";
+import AutocompleteDropdown from "./autocomplete/AutocompleteDropdown";
+import Box from "@mui/material/Box";
 
 interface AutocompleteProps<T extends { id: string; label: string }> {
   fetchFn: (query: string) => Promise<T[]>;
@@ -19,12 +21,14 @@ function Autocomplete<T extends { id: string; label: string }>({
   onChange,
   error = "",
 }: AutocompleteProps<T>) {
-  const { query, results, isLoading, handleInputChange } = useAutocomplete({
-    fetchFn,
-  });
+  const { isOpen, query, results, isLoading, handleInputChange, handleSelect } =
+    useAutocomplete({
+      fetchFn,
+      onChange,
+    });
 
   return (
-    <>
+    <Box sx={{ position: "relative", width: "100%" }}>
       <TextField
         value={query}
         id={id}
@@ -42,16 +46,18 @@ function Autocomplete<T extends { id: string; label: string }>({
           },
         }}
       />
-      {isLoading && <p>Loading...</p>}
-      <ul>
-        {results &&
-          results.map((r) => (
-            <li role="none" key={r.id}>
-              <HighlightMatch text={r.label} query={query} />
-            </li>
-          ))}
-      </ul>
-    </>
+
+      {isOpen && (
+        <AutocompleteDropdown
+          results={results}
+          isLoading={isLoading}
+          query={query}
+          id={id}
+          label={label}
+          handleSelect={handleSelect}
+        />
+      )}
+    </Box>
   );
 }
 
