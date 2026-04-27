@@ -3,7 +3,7 @@ import HighlightMatch from "./AutocompleteHighlightMatch";
 import type { AutocompleteOption } from "@/types/autocomplete";
 
 interface AutocompleteDropdownProps<T extends AutocompleteOption> {
-  results: T[];
+  filteredResults: T[];
   isLoading: boolean;
   query: string;
   id: string;
@@ -12,7 +12,7 @@ interface AutocompleteDropdownProps<T extends AutocompleteOption> {
 }
 
 function AutocompleteDropdown<T extends AutocompleteOption>({
-  results,
+  filteredResults,
   isLoading,
   query,
   id,
@@ -53,9 +53,9 @@ function AutocompleteDropdown<T extends AutocompleteOption>({
       >
         {isLoading
           ? "Loading..."
-          : results.length === 0
+          : filteredResults.length === 0
             ? "No results found"
-            : `${results.length} result${results.length > 1 ? "s" : ""} found`}
+            : `${filteredResults.length} result${filteredResults.length > 1 ? "s" : ""} found`}
       </span>
       {isLoading ? (
         <li role="presentation">
@@ -69,7 +69,7 @@ function AutocompleteDropdown<T extends AutocompleteOption>({
             Loading...
           </span>
         </li>
-      ) : results.length === 0 ? (
+      ) : filteredResults.length === 0 ? (
         <li role="presentation">
           <span
             style={{
@@ -82,7 +82,7 @@ function AutocompleteDropdown<T extends AutocompleteOption>({
           </span>
         </li>
       ) : (
-        results.map((option, index) => (
+        filteredResults.map((option, index) => (
           <li role="none" key={option.id}>
             <Box
               component="button"
