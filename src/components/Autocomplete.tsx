@@ -3,6 +3,9 @@ import useAutocomplete from "./autocomplete/useAutocomplete";
 import AutocompleteDropdown from "./autocomplete/AutocompleteDropdown";
 import AutocompleteChips from "./autocomplete/AutocompleteChips";
 import Box from "@mui/material/Box";
+import InputAdornment from "@mui/material/InputAdornment";
+import IconButton from "@mui/material/IconButton";
+import ClearIcon from "@mui/icons-material/Clear";
 
 interface AutocompleteProps<T extends { id: string; label: string }> {
   fetchFn: (query: string) => Promise<T[]>;
@@ -12,6 +15,7 @@ interface AutocompleteProps<T extends { id: string; label: string }> {
   placeholder?: string;
   error?: string;
   multiple?: boolean;
+  clearable?: boolean;
 }
 
 function Autocomplete<T extends { id: string; label: string }>({
@@ -22,6 +26,7 @@ function Autocomplete<T extends { id: string; label: string }>({
   onChange,
   error = "",
   multiple,
+  clearable,
 }: AutocompleteProps<T>) {
   const {
     isOpen,
@@ -35,6 +40,7 @@ function Autocomplete<T extends { id: string; label: string }>({
     handleBlur,
     handleKeyDown,
     highlightedIndex,
+    handleClearAll,
   } = useAutocomplete({
     fetchFn,
     onChange,
@@ -66,6 +72,23 @@ function Autocomplete<T extends { id: string; label: string }>({
                 highlightedIndex >= 0
                   ? `${id}-option-${highlightedIndex}`
                   : undefined,
+            },
+            input: {
+              endAdornment:
+                clearable && (query || selectedOptions.length > 0) ? (
+                  <InputAdornment position="end">
+                    <IconButton
+                      size="small"
+                      aria-label="Clear"
+                      onMouseDown={(e) => {
+                        e.preventDefault();
+                        handleClearAll();
+                      }}
+                    >
+                      <ClearIcon fontSize="small" />
+                    </IconButton>
+                  </InputAdornment>
+                ) : null,
             },
           }}
         />

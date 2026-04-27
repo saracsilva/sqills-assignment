@@ -111,6 +111,12 @@ function useAutocomplete<T extends { id: string; label: string }>({
     onChange?.(newSelected);
   };
 
+  const handleClearAll = () => {
+    setSelectedOptions([]);
+    setQuery("");
+    onChange?.([]);
+  };
+
   return {
     isOpen,
     query,
@@ -124,6 +130,7 @@ function useAutocomplete<T extends { id: string; label: string }>({
     handleKeyDown,
     highlightedIndex,
     handleRemove,
+    handleClearAll,
   };
 }
 export default useAutocomplete;
