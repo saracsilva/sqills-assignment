@@ -8,7 +8,17 @@ type Props = Omit<TextFieldProps, "variant"> & {
 function TextField({ variant = "outlined", ...props }: Props) {
   return (
     <FormControl fullWidth>
-      <MuiTextField variant={variant} {...props} />
+      <MuiTextField
+        variant={variant}
+        {...props}
+        slotProps={{
+          ...props.slotProps,
+          inputLabel: {
+            shrink: true,
+            ...props.slotProps?.inputLabel,
+          },
+        }}
+      />
     </FormControl>
   );
 }
