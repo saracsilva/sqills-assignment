@@ -1,5 +1,6 @@
 import TextField from "./TextField";
 import useAutocomplete from "./autocomplete/useAutocomplete";
+import HighlightMatch from "./autocomplete/AutocompleteHighlightMatch";
 
 interface AutocompleteProps<T extends { id: string; label: string }> {
   fetchFn: (query: string) => Promise<T[]>;
@@ -42,9 +43,14 @@ function Autocomplete<T extends { id: string; label: string }>({
         }}
       />
       {isLoading && <p>Loading...</p>}
-      {results.map((r) => (
-        <p key={r.id}>{r.label}</p>
-      ))}
+      <ul>
+        {results &&
+          results.map((r) => (
+            <li role="none" key={r.id}>
+              <HighlightMatch text={r.label} query={query} />
+            </li>
+          ))}
+      </ul>
     </>
   );
 }
